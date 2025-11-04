@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>教师门户 - Teacher Portal</title>
+    <title>Teacher Portal</title>
     <style>
       * {
         margin: 0;
@@ -160,26 +160,26 @@
   </head>
   <body>
     <div class="container">
-      <h1>👨‍🏫 教师门户</h1>
+      <h1>👨‍🏫 Teacher Portal</h1>
 
       <div class="search-box">
         <input
           type="text"
           class="search-input"
           id="searchInput"
-          placeholder="搜索教师姓名..."
+          placeholder="Search teacher name..."
         />
       </div>
 
       <div class="teachers-grid" id="teachersGrid">
-        <!-- 教师卡片将通过JavaScript动态生成 -->
+        <!-- Teacher cards will be generated dynamically via JavaScript -->
       </div>
 
-      <div class="no-results" id="noResults">未找到匹配的教师</div>
+      <div class="no-results" id="noResults">No matching teachers found</div>
     </div>
 
     <script>
-      // 教师数据
+      // Teacher data
       const teachers = [
         { name: "Tashi Fasi", id: "Person1" },
         { name: "Patrick Friedman", id: "Person2" },
@@ -195,16 +195,16 @@
         { name: "Ericka McCoy", id: "Person12" },
       ];
 
-      // 生成Google链接的辅助函数
+      // Helper function to generate Google links
       function generateGoogleLinks(teacherId) {
-        // 请替换为实际的Google Sheet/Doc链接
-        // 这里使用示例格式，您需要替换为真实的链接
+        // Please replace with actual Google Sheet/Doc links
+        // Using example format here, you need to replace with real links
         const baseUrl = "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID";
         const docBaseUrl = "https://docs.google.com/document/d/YOUR_DOC_ID";
         const excelBaseUrl =
           "https://docs.google.com/spreadsheets/d/YOUR_EXCEL_ID";
 
-        // 如果您有特定的链接格式，可以在这里修改
+        // If you have a specific link format, you can modify it here
         return {
           sheet: `${baseUrl}/edit?usp=sharing#gid=${teacherId}`,
           doc: `${docBaseUrl}/edit?usp=sharing`,
@@ -212,7 +212,7 @@
         };
       }
 
-      // 渲染教师卡片
+      // Render teacher cards
       function renderTeachers(teachersToRender) {
         const grid = document.getElementById("teachersGrid");
         const noResults = document.getElementById("noResults");
@@ -252,7 +252,7 @@
         });
       }
 
-      // 搜索功能
+      // Search functionality
       const searchInput = document.getElementById("searchInput");
       searchInput.addEventListener("input", (e) => {
         const searchTerm = e.target.value.toLowerCase().trim();
@@ -264,7 +264,7 @@
         renderTeachers(filteredTeachers);
       });
 
-      // 初始渲染
+      // Initial render
       renderTeachers(teachers);
     </script>
   </body>
